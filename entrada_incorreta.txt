@@ -1,0 +1,13 @@
+def teste_erro() {
+    int valor_valido = 10;
+    
+    $variavel_invalida = 20;  
+    
+    if (valor_valido == 10) {
+        print @valor;         
+    }
+    
+    int taxa = 10.5;         
+    
+    ?comentario_invalido;     
+}

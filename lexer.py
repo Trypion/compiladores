@@ -161,44 +161,61 @@ class Lexer:
 
 
 if __name__ == '__main__':
-    # Exemplo de uso do analisador léxico
-    code = """
-    def func1(int A, int B) {
-      int C;
-      if (A > 20) {C = A + B;} else {C = A - B;}
-        return C;
-    }
+    
+    #Exemplos de uso do analisador léxico
+    
+    with open("entrada_correta.txt", "r") as f:
+        code_correct = f.read()
+    
+    lexer_correct = Lexer(code_correct)
+    tokens_correct = lexer_correct.tokenize()
 
-    def principal() {
-      int X, Y, R;
-      X = 4;
-      Y = 5;
-      R = func1(X, Y);
-      print R;
-      return;
-    }
-    """
-    
-    lexer = Lexer(code)
-    tokens = lexer.tokenize()
-    
     print("=" * 60)
     print("ANALISADOR LÉXICO - Tokens Reconhecidos")
     print("=" * 60)
     print(f"{'Token Type':<15} {'Value':<20} {'Line':<6} {'Col':<6}")
     print("-" * 60)
     
-    for token in tokens:
+    for token in tokens_correct:
         value_str = str(token.value) if token.value is not None else ''
         print(f"{token.type:<15} {value_str:<20} {token.line:<6} {token.col:<6}")
     
     print("=" * 60)
-    print(f"\nTotal de tokens: {len(tokens)}")
+    print(f"\nTotal de tokens: {len(tokens_correct)}")
     
     # Mostra a tabela de símbolos
     print("\n" + "=" * 60)
     print("TABELA DE SÍMBOLOS (Palavras-chave)")
     print("=" * 60)
-    for key, value in lexer.symbtable.items():
+    for key, value in lexer_correct.symbtable.items():
+        print(f"{key:<20} -> {value}")
+    print("=" * 60)
+
+    #Entrada com erros léxicos
+
+    with open("entrada_incorreta.txt", "r") as f:
+        code_incorrect = f.read()
+    
+    lexer_incorrect = Lexer(code_incorrect)
+    tokens_incorrect = lexer_incorrect.tokenize()
+
+    print("=" * 60)
+    print("ANALISADOR LÉXICO - Tokens Reconhecidos")
+    print("=" * 60)
+    print(f"{'Token Type':<15} {'Value':<20} {'Line':<6} {'Col':<6}")
+    print("-" * 60)
+    
+    for token in tokens_incorrect:
+        value_str = str(token.value) if token.value is not None else ''
+        print(f"{token.type:<15} {value_str:<20} {token.line:<6} {token.col:<6}")
+    
+    print("=" * 60)
+    print(f"\nTotal de tokens: {len(tokens_incorrect)}")
+    
+    # Mostra a tabela de símbolos
+    print("\n" + "=" * 60)
+    print("TABELA DE SÍMBOLOS (Palavras-chave)")
+    print("=" * 60)
+    for key, value in lexer_incorrect.symbtable.items():
         print(f"{key:<20} -> {value}")
     print("=" * 60)
