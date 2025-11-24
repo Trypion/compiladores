@@ -1,79 +1,78 @@
+# Trabalho — Introdução a Compiladores
 
-# Trabalho Introdução a compiladores
+## Autores
 
-Israel Schmitt Joaquim - 20200617 
-Bruno Bruno Duarte - 21100498
+- Israel Schmitt Joaquim — 20200617
+- Bruno Bruno Duarte — 21100498
 
-### Intro
+## Introdução
 
-Implementação de um analisador lexico e um analisador sintático preditivo utilizando python.
+Implementação de um analisador léxico e um analisador sintático preditivo em Python.
 
-### Indice de arquivos
+## Índice de arquivos
 
-- [lexer.py](lexer.py) - Analisador lexico
-- [parser.py](parser.py) - Analisador sintático preditivo
+- `lexer.py` — analisador léxico
+- `parser.py` — analisador sintático preditivo
+- `programa_lsi_50.txt` — arquivo de teste válido (mais de 50 linhas)
+- `err1_missing_semicolon.txt` — caso de teste (parser): ponto e vírgula faltando
+- `err2_missing_brace.txt` — caso de teste (parser): chave de fechamento faltando
+- `err3_bad_expression.txt` — caso de teste (parser): expressão inválida
+- `input_lexico_bad.txt` — arquivo de teste com erros léxicos
+- `input_lexico_ok.txt` — arquivo de teste léxico válido
+- `LL(1)_Parser_Generator.htm` — tabela de transição e conjuntos FIRST/FOLLOW
+- `Parte_2.pdf` — explicações da Parte 2
+- `gramatica_transformada_LL(1).txt` — gramática transformada (para uso pelo parser)
 
+## Executando (requisitos)
 
-- [programa_lsi_50.txt](programa_lsi_50.txt) - Arquivo para teste sem erros com mais de 50 linhas.
+- Requisitos: Python 3.12.3 ou superior
+- Tanto o lexer quanto o parser aceitam um arquivo `.txt` como argumento. Se nenhum arquivo for passado, um código de exemplo embutido será usado.
+- O arquivo de entrada deve ficar na mesma pasta que os scripts.
 
-- [err1_missing_semicolon.txt](err1_missing_semicolon.txt) - Arquivo com erro para uso no <b>parser</b>.
-- [err2_missing_brace.txt](err2_missing_brace.txt) - Arquivo com erro para uso no <b>parser</b>.
-- [err3_bad_expression.txt](err3_bad_expression.txt) - Arquivo com erro para uso no <b>parser</b>.
+## Uso
 
-- [input_lexico_bad.txt](input_lexico_bad.txt) - Arquivo com erro para uso no <b>lexer</b>.
-- [input_lexico_ok.txt](input_lexico_ok.txt) - Arquivo sem erro para uso no <b>lexer</b>.
-
-- [LL(1)_Parser_Generator.htm](LL(1)_Parser_Generator.htm) - Arquivo com a tabela de transição e o conjunto FIRST/FOLLOW
-
-- [Parte_2.pdf](Parte_2.pdf) - PDF contendo as explicações da parte 2
-
-- [gramatica_transformada_LL(1).txt](gramatica_transformada_LL(1).txt) - Arquivo contendo a gramatica transformada para uso no <b>parser</b>.
-
-### Rodando programa e testes
-
-Requisitos: python 3.12.3 ou superior
-
-Tanto o lexer quanto o parser aceitam um arquivo .txt ser passado com uma linguagem, se nenhum arquivo for passado um codigo padrão será usado.
-
-<b>O arquivo deve estar na mesma pasta que o programa.</b>
-
-- Passando um arquivo como agumento:
+Passando um arquivo como argumento:
 
 ```bash
-$ python lexer.py nome_do_arquivo
+python lexer.py nome_do_arquivo
 ```
 
-#### Testes
+## Exemplos de testes
 
-- Lexer com arquivo de entrada correta, sem erros.
-
-```bash
-$ python lexer.py input_lexico_ok.txt
-```
-- Lexer com arquivo de entrada incorreto, com erros
+- Lexer com entrada válida:
 
 ```bash
-$ python lexer.py input_lexico_bad.txt
+python lexer.py input_lexico_ok.txt
 ```
 
-- Parser com arquivo com pelo menos 50 linhas, sem erros léxicos e sem erros sintáticos.
+- Lexer com entrada inválida (erros léxicos):
 
 ```bash
-$ python parser.py programa_lsi_50.txt
+python lexer.py input_lexico_bad.txt
 ```
 
-- 3 Testes sem erros léxicos, mas contendo erro sintático.
+- Parser com arquivo válido (≥ 50 linhas):
 
-ponto e virgula faltando
 ```bash
-$ python parser.py err1_missing_semicolon.txt
-```
-abrir chaves sem fechar
-```bash
-$ python parser.py err2_missing_brace.txt
+python parser.py programa_lsi_50.txt
 ```
 
-expressao usada de forma errada
+- Três testes para o parser (sem erros léxicos, com erro sintático):
+
+1) ponto e vírgula faltando
+
 ```bash
-$ python parser.py err3_bad_expression.txt
+python parser.py err1_missing_semicolon.txt
+```
+
+2) chave de fechamento faltando
+
+```bash
+python parser.py err2_missing_brace.txt
+```
+
+3) expressão usada de forma errada
+
+```bash
+python parser.py err3_bad_expression.txt
 ```
