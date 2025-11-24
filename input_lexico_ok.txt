@@ -1,0 +1,43 @@
+def soma(int a, int b) {
+int resultado;
+resultado = a + b;
+print resultado;
+return resultado;
+}
+
+def soma_media(int x, int y) {
+int s;
+s = x + y;
+s = s / 2;
+print s;
+return s;
+}
+
+def incr(int n) {
+int r;
+r = n + 1;
+return r;
+}
+
+def maker() {
+int A, B, C;
+A = 10;
+B = 20;
+C = soma(A, B);
+print C;
+C = soma_media(A, B);
+print C;
+return;
+}
+
+def principal() {
+int X, Y, Z;
+X = 2;
+Y = 3;
+Z = incr(X);
+print Z;
+Z = soma(X, Y);
+print Z;
+maker();
+return;
+}

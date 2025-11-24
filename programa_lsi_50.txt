@@ -1,0 +1,71 @@
+def add(int a, int b) {
+int res;
+res = a + b;
+return res;
+}
+
+def mult(int x, int y) {
+int p;
+p = x * y;
+return p;
+}
+
+def max2(int u, int v) {
+int m;
+if (u >= v) { m = u; } else { m = v; }
+return m;
+}
+
+def swap_and_sum(int a, int b) {
+int t, s;
+t = a;
+a = b;
+b = t;
+s = a + b;
+print s;
+return s;
+}
+
+def compute(int n, int m) {
+int a, b, c, d, e;
+a = n + m;
+b = n * 2;
+c = b + a;
+d = c / 2;
+e = d - 1;
+print a;
+print b;
+print c;
+print d;
+print e;
+return e;
+}
+
+def caller() {
+int A, B, R1, R2, R3;
+A = 7;
+B = 3;
+R1 = add(A, B);
+R2 = mult(A, B);
+R3 = max2(R1, R2);
+print R1;
+print R2;
+print R3;
+if (R3 != 0) { print R3; } else { print 0; }
+return;
+}
+
+def principal() {
+int X, Y, R;
+X = 4;
+Y = 5;
+R = add(X, Y);
+print R;
+R = mult(R, X);
+print R;
+R = compute(R, Y);
+print R;
+R = swap_and_sum(X, Y);
+R = caller();
+return;
+}

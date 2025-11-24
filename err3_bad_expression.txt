@@ -1,0 +1,22 @@
+def badexpr(int a) {
+int x, y, z;
+x = 1;
+y = 2;
+z = x + * y;
+print z;
+return z;
+}
+
+def other() {
+int u;
+u = 4;
+print u;
+return;
+}
+
+def principal() {
+int R;
+R = badexpr(1);
+print R;
+return;
+}

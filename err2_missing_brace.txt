@@ -1,0 +1,20 @@
+def f1(int a) {
+int r;
+r = a + 1;
+print r;
+return r;
+
+def f2(int x, int y) {
+int s;
+s = x * y;
+print s;
+return s;
+}
+
+def mainf() {
+int V;
+V = 3;
+V = f2(V, V);
+print V;
+return;
+}

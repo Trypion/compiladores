@@ -1,0 +1,44 @@
+def good(int a, int b) {
+int x;
+x = a + b;
+print x;
+return x;
+}
+
+# linhas inválidas com caracteres não reconhecidos
+def bad1(int @a, int b) {
+int v;
+v = @a + b;
+print v;
+return v;
+}
+
+def bad2(int a) {
+int y;
+y = a ! 2;   // '!' sozinho é token ERROR
+print y;
+return y;
+}
+
+def bad3() {
+int z;
+z = 5 $ 3;
+print z;
+return z;
+}
+
+def bad4() {
+int s;
+s = 2 ? 3;
+print s;
+return s;
+}
+
+"unclosed_string
+
+def endprog() {
+int e;
+e = 1;
+print e;
+return;
+}
