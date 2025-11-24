@@ -1,6 +1,10 @@
+# Israel Schmitt Joaquim - 20200617 
+# Bruno Bruno Duarte - 21100498
+
 from dataclasses import dataclass
 from typing import List
 from typing import Optional
+import sys
 
 KEYWORDS = {
     "if": "IF",
@@ -161,8 +165,15 @@ class Lexer:
 
 
 if __name__ == '__main__':
-    # Exemplo de uso do analisador léxico
-    code = """
+    # Se for passado um caminho de arquivo como argumento, lê o arquivo;
+    # caso contrário, usa um exemplo embutido (modo interactive/testing).
+    if len(sys.argv) > 1:
+        path = sys.argv[1]
+        with open(path, 'r', encoding='utf-8') as f:
+            code = f.read()
+    else:
+        # Exemplo de uso do analisador léxico quando nenhum arquivo é fornecido
+        code = """
     def func1(int A, int B) {
       int C;
       if (A > 20) {C = A + B;} else {C = A - B;}
@@ -178,23 +189,23 @@ if __name__ == '__main__':
       return;
     }
     """
-    
+
     lexer = Lexer(code)
     tokens = lexer.tokenize()
-    
+
     print("=" * 60)
     print("ANALISADOR LÉXICO - Tokens Reconhecidos")
     print("=" * 60)
     print(f"{'Token Type':<15} {'Value':<20} {'Line':<6} {'Col':<6}")
     print("-" * 60)
-    
+
     for token in tokens:
         value_str = str(token.value) if token.value is not None else ''
         print(f"{token.type:<15} {value_str:<20} {token.line:<6} {token.col:<6}")
-    
+
     print("=" * 60)
     print(f"\nTotal de tokens: {len(tokens)}")
-    
+
     # Mostra a tabela de símbolos
     print("\n" + "=" * 60)
     print("TABELA DE SÍMBOLOS (Palavras-chave)")

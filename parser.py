@@ -1,3 +1,6 @@
+# Israel Schmitt Joaquim - 20200617 
+# Bruno Bruno Duarte - 21100498
+
 from typing import List, Dict, Set, Tuple
 from dataclasses import dataclass
 import sys
